@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análisis de Compuertas Lógicas</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background-color: #4a90e2;
+            color: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        
+        header h1 {
+            margin: 0;
+            font-size: 2rem;
+        }
+        
+        nav {
+            margin-top: 15px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+            padding: 8px 15px;
+            background-color: rgba(255,255,255,0.2);
+            border-radius: 5px;
+        }
+        
+        nav a:hover {
+            background-color: rgba(255,255,255,0.3);
+        }
+        
+        section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        h2 {
+            color: #4a90e2;
+            border-bottom: 2px solid #4a90e2;
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+        }
+        
+        h3 {
+            color: #333;
+            margin-top: 20px;
+        }
+        
+        .gate-container {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        
+        .gate-box {
+            flex: 1;
+            min-width: 200px;
+            background-color: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            border-left: 4px solid #4a90e2;
+        }
+        
+        .materials {
+            background-color: #f0f8ff;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #4a90e2;
+        }
+        
+        .materials ul {
+            columns: 2;
+            gap: 30px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        th {
+            background-color: #4a90e2;
+            color: white;
+            padding: 12px;
+            text-align: center;
+        }
+        
+        td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        .simulation {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        iframe {
+            width: 100%;
+            max-width: 700px;
+            height: 400px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+        
+        .analysis-box {
+            background-color: #f0f8ff;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border-left: 4px solid #4a90e2;
+        }
+        
+        .analysis-box h4 {
+            color: #4a90e2;
+            margin-top: 0;
+        }
+        
+        .conclusion {
+            background-color: #e8f5e8;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid #28a745;
+        }
+        
+        .conclusion strong {
+            color: #28a745;
+        }
+        
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+            
+            .gate-container {
+                flex-direction: column;
+            }
+            
+            .materials ul {
+                columns: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Análisis de Compuertas Lógicas</h1>
+        <nav>
+            <a href="segundoDeber.html">Segundo Deber</a>
+            <a href="tercerDeber.html">Tercer Deber</a>
+            <a href="Quintodeber.html">Quinto Deber</a>
+        </nav>
+    </header>
+    <section>
+        <h2>Título de la Práctica</h2>
+        <p><strong>"Análisis y Simulación de Compuertas Lógicas Básicas (AND, OR y NOT)"</strong></p>
+    </section>
+
+    <section>
+        <h2>Objetivos</h2>
+        <h3>Objetivo General</h3>
+        <p>Analizar el comportamiento de las compuertas lógicas básicas mediante su construcción y simulación.</p>
+
+        <h3>Objetivos Específicos</h3>
+        <ul>
+            <li>Identificar las diferentes compuertas lógicas y sus símbolos.</li>
+            <li>Construir circuitos lógicos básicos utilizando compuertas.</li>
+            <li>Verificar las tablas de verdad mediante simulación y práctica.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Marco Teórico</h2>
+        <div class="gate-container">
+            <div class="gate-box">
+                <h3>Compuerta AND</h3>
+                <p>Solo da salida alta cuando todas las entradas son altas.</p>
+            </div>
+            <div class="gate-box">
+                <h3>Compuerta OR</h3>
+                <p>Da salida alta si al menos una entrada es alta.</p>
+            </div>
+            <div class="gate-box">
+                <h3>Compuerta NOT</h3>
+                <p>Invierte la entrada (inversor).</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Materiales y Equipos</h2>
+        <div class="materials">
+            <ul>
+                <li>Fuente de alimentación</li>
+                <li>Protoboard</li>
+                <li>Cables de conexión</li>
+                <li>LEDs</li>
+                <li>Resistencias</li>
+                <li>Chips lógicos (74LS08, 74LS32, 74LS04)</li>
+                <li>Multímetro (opcional)</li>
+            </ul>
+        </div>
+    </section>
+
+    <section>
+        <h2>Procedimiento</h2>
+        <ol>
+            <li><strong>Preparación:</strong> Conectar la compuerta lógica en el protoboard según el circuito.</li>
+            <li><strong>Alimentación:</strong> Alimentar adecuadamente el chip (Vcc y GND).</li>
+            <li><strong>Pruebas:</strong> Probar las diferentes combinaciones de entradas y observar la salida.</li>
+            <li><strong>Registro:</strong> Registrar resultados en la tabla correspondiente.</li>
+            <li><strong>Simulación:</strong> (Opcional) Simular los mismos circuitos en software.</li>
+        </ol>
+    </section>
+
+    <section>
+        <h2>Tabla de Resultados</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Entrada A</th>
+                    <th>Entrada B</th>
+                    <th>Salida Esperada</th>
+                    <th>Salida Real</th>
+                    <th>Observaciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>Funciona OK</td></tr>
+                <tr><td>0</td><td>1</td><td>1</td><td>1</td><td>Funciona OK</td></tr>
+                <tr><td>1</td><td>0</td><td>1</td><td>1</td><td>Funciona OK</td></tr>
+                <tr><td>1</td><td>1</td><td>1</td><td>1</td><td>Funciona OK</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section>
+        <h2>Simulación en Tinkercad</h2>
+        <div class="simulation">
+            <iframe src="https://www.tinkercad.com/embed/j6n1A0oinfi?editbtn=1" frameborder="0" title="Simulación 1"></iframe>
+            <iframe src="https://www.tinkercad.com/embed/csdWH2rlKeT?editbtn=1" frameborder="0" title="Simulación 2"></iframe>
+        </div>
+    </section>
+
+    <section>
+        <h2>Análisis y Discusión</h2>
+        
+        <div class="analysis-box">
+            <h4>¿Coincidieron los resultados reales con los esperados?</h4>
+            <p>En la mayoría de los casos, sí coincidieron, siempre que el circuito estuviera armado correctamente y las conexiones fueran apropiadas.</p>
+        </div>
+
+        <div class="analysis-box">
+            <h4>¿Qué errores se presentaron?</h4>
+            <ul>
+                <li>Conexiones incorrectas en la alimentación del chip (Vcc o GND)</li>
+                <li>Entradas mal conectadas o flotantes</li>
+                <li>Uso incorrecto de pines del integrado</li>
+                <li>Cortocircuitos accidentales en la protoboard</li>
+            </ul>
+        </div>
+
+        <div class="analysis-box">
+            <h4>¿Qué sucede si no se conecta correctamente la alimentación del chip?</h4>
+            <p>El chip no funcionará correctamente, generando salidas indefinidas, comportamiento errático o ausencia total de respuesta en las salidas.</p>
+        </div>
+
+        <div class="analysis-box">
+            <h4>¿Cómo se interpreta una salida incorrecta?</h4>
+            <p>Se debe revisar sistemáticamente las conexiones, verificar que las entradas estén bien definidas (no flotantes), y confirmar la alimentación correcta del circuito integrado.</p>
+        </div>
+    </section>
+
+    <section>
+        <h2>Conclusiones</h2>
+        
+        <div class="conclusion">
+            <p><strong>Implementación exitosa:</strong> Las compuertas lógicas básicas pueden implementarse fácilmente con componentes TTL estándar de la serie 74.</p>
+        </div>
+        
+        <div class="conclusion">
+            <p><strong>Verificación teórica:</strong> El comportamiento real de los circuitos coincide perfectamente con las tablas de verdad estudiadas en la teoría.</p>
+        </div>
+        
+        <div class="conclusion">
+            <p><strong>Valor de la simulación:</strong> La simulación digital es una herramienta valiosa que ayuda a verificar los diseños antes de implementarlos físicamente, reduciendo errores y optimizando tiempo.</p>
+        </div>
+    </section>
+
+    <section>
+        <h2>Anexos</h2>
+        <ul>
+            <li>Fotos del montaje físico</li>
+            <li>Capturas de pantalla del simulador</li>
+            <li>Tablas de verdad completas</li>
+            <li>Esquemas de conexión detallados</li>
+        </ul>
+    </section>
+</body>
+</html>
